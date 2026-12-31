@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guide for working on `ha-board-game-card`, aligned with `juju35/homeassistant-projects` (`docs/NEW-PROJECT.md`).
+Guide for working on `ha-pinball-card`, aligned with `juju35/homeassistant-projects` (`docs/NEW-PROJECT.md`).
 
 ## Commits & Git
 
@@ -14,4 +14,6 @@ Guide for working on `ha-board-game-card`, aligned with `juju35/homeassistant-pr
 npm run check
 npm test
 npx jscpd .
+```
+
 Run npm ci, npm run check, npm test and npm run screenshots. Edit src/pinball, keep all 22 translations aligned and never commit dist. Keep package versions and changelog in sync. Follow juju35/homeassistant-projects docs/NEW-PROJECT.md.
