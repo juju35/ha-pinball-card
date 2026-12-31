@@ -1,0 +1,16 @@
+export default {
+  score: "Ρεκόρ",
+  power: "Ισχύς",
+  energy: "Ενέργεια",
+  service: "Συντήρηση",
+  machines: "Μηχανές",
+  zoom_in: "Εμφάνιση πλήρους κάρτας",
+  zoom_out: "Επιστροφή στη συμπαγή προβολή",
+  ed_title: "Τίτλος",
+  ed_illustration: "Εμφάνιση εικονογράφησης",
+  ed_illustration_theme: "Θέμα εικονογράφησης",
+  ed_zoom: "Κουμπί λεπτομερειών",
+  theme_auto: "Αυτόματα (ακολουθεί το θέμα)",
+  theme_day: "Ημέρα",
+  theme_night: "Νύχτα",
+};

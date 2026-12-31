@@ -1,0 +1,16 @@
+export default {
+  score: "High score",
+  power: "Power",
+  energy: "Energy",
+  service: "Service",
+  machines: "Machines",
+  zoom_in: "Show the full card",
+  zoom_out: "Back to the compact view",
+  ed_title: "Title",
+  ed_illustration: "Show illustration",
+  ed_illustration_theme: "Illustration theme",
+  ed_zoom: "Detail button",
+  theme_auto: "Automatic (follows the theme)",
+  theme_day: "Day",
+  theme_night: "Night",
+};

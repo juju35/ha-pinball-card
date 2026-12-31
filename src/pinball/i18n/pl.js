@@ -1,0 +1,16 @@
+export default {
+  score: "Rekord",
+  power: "Moc",
+  energy: "Energia",
+  service: "Serwis",
+  machines: "Automaty",
+  zoom_in: "Pokaż pełną kartę",
+  zoom_out: "Wróć do widoku kompaktowego",
+  ed_title: "Tytuł",
+  ed_illustration: "Pokaż ilustrację",
+  ed_illustration_theme: "Motyw ilustracji",
+  ed_zoom: "Przycisk szczegółów",
+  theme_auto: "Automatyczny (zgodny z motywem)",
+  theme_day: "Dzień",
+  theme_night: "Noc",
+};

@@ -1,0 +1,16 @@
+export default {
+  score: "Rekord",
+  power: "Effekt",
+  energy: "Energi",
+  service: "Service",
+  machines: "Maskiner",
+  zoom_in: "Vis fuldt kort",
+  zoom_out: "Tilbage til kompakt visning",
+  ed_title: "Titel",
+  ed_illustration: "Vis illustration",
+  ed_illustration_theme: "Illustrationstema",
+  ed_zoom: "Detaljeknap",
+  theme_auto: "Automatisk (følger temaet)",
+  theme_day: "Dag",
+  theme_night: "Nat",
+};

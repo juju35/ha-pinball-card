@@ -1,0 +1,16 @@
+export default {
+  score: "Rekord",
+  power: "Príkon",
+  energy: "Energia",
+  service: "Servis",
+  machines: "Automaty",
+  zoom_in: "Zobraziť celú kartu",
+  zoom_out: "Späť na kompaktné zobrazenie",
+  ed_title: "Názov",
+  ed_illustration: "Zobraziť ilustráciu",
+  ed_illustration_theme: "Téma ilustrácie",
+  ed_zoom: "Tlačidlo podrobností",
+  theme_auto: "Automaticky (podľa témy)",
+  theme_day: "Deň",
+  theme_night: "Noc",
+};

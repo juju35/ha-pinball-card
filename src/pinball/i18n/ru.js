@@ -1,0 +1,16 @@
+export default {
+  score: "Рекорд",
+  power: "Мощность",
+  energy: "Энергия",
+  service: "Обслуживание",
+  machines: "Автоматы",
+  zoom_in: "Показать полную карточку",
+  zoom_out: "Вернуться к компактному виду",
+  ed_title: "Заголовок",
+  ed_illustration: "Показать иллюстрацию",
+  ed_illustration_theme: "Тема иллюстрации",
+  ed_zoom: "Кнопка подробностей",
+  theme_auto: "Автоматически (следует теме)",
+  theme_day: "День",
+  theme_night: "Ночь",
+};

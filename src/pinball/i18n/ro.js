@@ -1,0 +1,16 @@
+export default {
+  score: "Record",
+  power: "Putere",
+  energy: "Energie",
+  service: "Întreținere",
+  machines: "Aparate",
+  zoom_in: "Afișează cardul complet",
+  zoom_out: "Înapoi la vizualizarea compactă",
+  ed_title: "Titlu",
+  ed_illustration: "Afișează ilustrația",
+  ed_illustration_theme: "Tema ilustrației",
+  ed_zoom: "Buton de detalii",
+  theme_auto: "Automat (urmează tema)",
+  theme_day: "Zi",
+  theme_night: "Noapte",
+};

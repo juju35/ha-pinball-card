@@ -1,0 +1,16 @@
+export default {
+  score: "Rekord",
+  power: "Teljesítmény",
+  energy: "Energia",
+  service: "Karbantartás",
+  machines: "Gépek",
+  zoom_in: "Teljes kártya megjelenítése",
+  zoom_out: "Vissza a kompakt nézethez",
+  ed_title: "Cím",
+  ed_illustration: "Illusztráció megjelenítése",
+  ed_illustration_theme: "Illusztráció témája",
+  ed_zoom: "Részletek gomb",
+  theme_auto: "Automatikus (követi a témát)",
+  theme_day: "Nappal",
+  theme_night: "Éjszaka",
+};

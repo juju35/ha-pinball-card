@@ -1,0 +1,16 @@
+export default {
+  score: "Rekord",
+  power: "Moč",
+  energy: "Energija",
+  service: "Servis",
+  machines: "Avtomati",
+  zoom_in: "Prikaži celotno kartico",
+  zoom_out: "Nazaj na kompaktni pogled",
+  ed_title: "Naslov",
+  ed_illustration: "Prikaži ilustracijo",
+  ed_illustration_theme: "Tema ilustracije",
+  ed_zoom: "Gumb za podrobnosti",
+  theme_auto: "Samodejno (sledi temi)",
+  theme_day: "Dan",
+  theme_night: "Noč",
+};

@@ -1,0 +1,16 @@
+export default {
+  score: "Record",
+  power: "Vermogen",
+  energy: "Energie",
+  service: "Onderhoud",
+  machines: "Automaten",
+  zoom_in: "Volledige kaart tonen",
+  zoom_out: "Terug naar compacte weergave",
+  ed_title: "Titel",
+  ed_illustration: "Illustratie tonen",
+  ed_illustration_theme: "Illustratiethema",
+  ed_zoom: "Detailknop",
+  theme_auto: "Automatisch (volgt het thema)",
+  theme_day: "Dag",
+  theme_night: "Nacht",
+};

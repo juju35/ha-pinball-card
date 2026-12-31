@@ -1,0 +1,16 @@
+export default {
+  score: "Rekords",
+  power: "Jauda",
+  energy: "Enerģija",
+  service: "Apkope",
+  machines: "Iekārtas",
+  zoom_in: "Rādīt pilnu kartīti",
+  zoom_out: "Atpakaļ uz kompakto skatu",
+  ed_title: "Nosaukums",
+  ed_illustration: "Rādīt ilustrāciju",
+  ed_illustration_theme: "Ilustrācijas tēma",
+  ed_zoom: "Detalizācijas poga",
+  theme_auto: "Automātiski (seko tēmai)",
+  theme_day: "Diena",
+  theme_night: "Nakts",
+};
