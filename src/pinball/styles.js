@@ -9,7 +9,7 @@ export const BG_CSS = `
   font: 14px system-ui, -apple-system, sans-serif;
   color: var(--ink);
 }
-ha-card { display: block; overflow: hidden; position: relative; container: bgcard / inline-size; }
+ha-card { background:var(--ha-card-background,var(--card-background-color)); display: block; overflow: hidden; position: relative; container: bgcard / inline-size; }
 :host::before { content: ""; display: grid; grid-template-columns: minmax(0, 400px); height: 0; }
 .dark { --accent: #a78bfa; --ok: #3fbf74; --idle: #8b949e; }
 .icon { width: 18px; height: 18px; fill: currentColor; flex: none; }
@@ -73,5 +73,5 @@ small,strong{display:block;overflow-wrap:anywhere}
 small{color:var(--muted);margin-bottom:3px}
 strong{font-variant-numeric:tabular-nums}
 .zoom{margin-left:auto;position:relative;font-size:18px}
-@container bgcard (max-width:320px){.banner .scene{width:80%;left:20%;object-fit:cover}.head{max-width:65%}.plain .badge{display:none}}
+@container bgcard (max-width:320px){.banner .scene{width:80%;left:20%;object-fit:cover}.head{max-width:57%}.head .badge{display:none}.banner .scrim{width:91%}.plain .badge{display:none}}
 `;
