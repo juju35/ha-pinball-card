@@ -1,4 +1,5 @@
 // The illustrated header (90 px, by day and by night) and the icons.
+import { disc, line, oval, place, rect, sceneSvg, shadow, shape, text, times } from "./scene-kit.js";
 
 export const PB_ICONS = {
   expand: "M10,21V19H6.41L10.91,14.5L9.5,13.09L5,17.59V14H3V21H10M14.5,10.91L19,6.41V10H21V3H14V5H17.59L13.09,9.5L14.5,10.91Z",
@@ -7,35 +8,33 @@ export const PB_ICONS = {
 
 export const PB_BADGE = `<svg aria-hidden="true" width="40" height="40" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#231d42"/><path fill="#48dfdc" d="M12 9h40l-6 28 7 11v7H11v-7l7-11Z"/><path fill="#261940" d="M18 14h28l-4 22H22Z"/><circle cx="32" cy="24" r="6" fill="#ff5389"/><path stroke="#261940" stroke-width="4" d="M21 47h10m6 0h5"/></svg>`;
 
-// Two cabinets on the promenade. `lit`: whether the screen of each is on, from the power of the first two machines.
-export function arcade({ night: dark, uid, lit }) {
-const ink='#201d46', pink='#ff5188', blue='#52eae5', sun='#ffbf48';
-const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
-const cabinet=(x,y,colour,pin,on)=>{
-const c=on?colour:(dark?'#4c4a72':'#6d6a92'), glow=(v)=>on?v:'#2b2950';
-return `<g transform="translate(${x} ${y})">
-<ellipse cx="22" cy="69" rx="29" ry="3" fill="#14132a" opacity=".36"/>
-<path fill="#161632" d="M4 0h34l6 5v18l-4 9 5 5v30l-7 3H4Z"/>
-<path fill="${c}" d="M2 0h34v12l-4 14 7 9v35H1V35l4-9-3-14Z"/>
-<path fill="${ink}" d="M4 2h30v10l-4 14 7 10v32H3V36l4-10-3-14Z"/>
-<rect x="6" y="3" width="26" height="7" rx="1" fill="${c}"/>
-<path stroke="${ink}" stroke-width="2" d="M9 5h4m-4 3h7m2-3h10m-9 3h5"/>
-<rect x="8" y="13" width="21" height="15" rx="2" fill="#0b1434"/>
-${repeat(10,i=>`<rect x="${10+i%5*3.6}" y="${15+Math.floor(i/5)*4}" width="2.4" height="2" fill="${glow([sun,pink,blue][i%3])}"/>`)}
-<path d="M15 26l3-4 3 4" fill="${glow('#ffffff')}"/>
-${pin?`<path fill="#443066" stroke="${c}" d="M7 29h23l6 16H1Z"/><path fill="none" stroke="${glow(sun)}" d="M5 41l7-9 10 5 6-5 4 9M6 42l8 2m6 0 9-2"/><circle cx="17" cy="33" r="2" fill="white"/><path d="M3 47h34v16H3Z" fill="#292443"/><path d="M6 50h26v19H6Z" fill="#191936"/>`:`<path d="M7 29h23l6 7H3Z" fill="#665084"/><path stroke="white" d="M10 33v-5"/><circle cx="10" cy="28" r="2" fill="${pink}"/><circle cx="24" cy="33" r="2" fill="${sun}"/><circle cx="30" cy="33" r="2" fill="${blue}"/><path d="M4 39h32M6 63l27-19M6 56l18-13" stroke="${c}" opacity=".55"/>`}
-<rect x="15" y="48" width="9" height="11" rx="1" fill="#131327" stroke="#797090"/><path stroke="${glow(pink)}" d="M18 50v4m3-4v4"/></g>`;
-};
-return `<svg xmlns="http://www.w3.org/2000/svg" class="scene" viewBox="0 0 420 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-<defs><linearGradient id="${uid}"><stop stop-color="${dark?'#201939':'#f6efff'}"/><stop offset="1" stop-color="${dark?'#492061':'#c3b0fc'}"/></linearGradient></defs>
-<path fill="${dark?'#201939':'#f6efff'}" d="M-1600 0H1V90H-1600z"/>
-<path fill="url(#${uid})" d="M0 0h420v90H0z"/>
-<circle cx="322" cy="39" r="32" fill="${dark?pink:sun}"/>
-${repeat(6,i=>`<path d="M288 ${36+i*5}h70" stroke="${dark?'#492061':'#c3b0fc'}" stroke-width="${1+i/2}"/>`)}
-${repeat(26,i=>`<path d="M${170+i*10} 62v-${7+i*19%29}h9V62" fill="${dark?'#231938':'#917bc8'}"/>`)}
-<path d="M145 63h275v27H145z" fill="${dark?'#191530':'#8071b1'}"/>
-<g stroke="${dark?'#aa56c9':'#e3ceff'}" stroke-width=".6">${repeat(16,i=>`<path d="M${220+i*13} 63l${(i-8)*11} 22"/>`)}<path d="M190 68h230M178 75h242"/></g>
-${cabinet(350,11,blue,false,lit[1])+cabinet(283,9,pink,true,lit[0])}
-<path fill="${ink}" d="M-1600 84H420v6H-1600z"/><path stroke="${pink}" d="M-1600 84H420"/>
-</svg>`;
+// An arcade room: a cabinet per machine, three at most. `lit`: whether the screen of each is on.
+function drawArcade({ lit }) {
+  const bricks = (x, y, w, h, colour) => {
+    let d = "";
+    for (let r = 0; r * 4 < h; r++) {
+      d += `M${x} ${y + r * 4}H${x + w}`;
+      for (let i = r % 2 ? 4 : 0; i < w; i += 8) d += `M${x + i} ${y + r * 4}v4`;
+    }
+    return line(d, colour, 0.45);
+  };
+  const cab = (x, c, d, hi, on, art) => place(x, 82, shadow(0, 0, 21, 0.42) + shape("M-19 0V-34L-16-42L-19-52V-72H17L19-69V-52L16-42L19-34V0Z", d) + shape("M-19 0V-34L-16-42L-19-52V-72H13V-52L10-42L13-34V0Z", c) + rect(-16, -70, 26, 9, on ? hi : "#4b4a63", 1) + line("M-12-65.5H5", on ? "#ffffff" : "#6d6c86", 2.2, 'stroke-dasharray="4 2"') + rect(-15, -58, 24, 18, "#0f0f22", 1.6) + (on ? art : line("M-11-44L-3-54", "#2b2b45", 2)) + shape("M-17-36H11L14-30H-19Z", "#22203a") + line("M-10-33V-38", "#dfe5e9", 1) + disc(-10, -39, 1.8, "#e5383b") + [0, 4, 8].map((q, i) => disc(q, -33, 1.3, on ? ["#ffbf48", "#52eae5", "#ff5188"][i] : "#55546e")).join("") + rect(-9, -23, 13, 15, "#22203a", 1) + rect(-7, -20, 3.6, 5, on ? "#ffbf48" : "#55546e", 0.6) + rect(-1, -20, 3.6, 5, on ? "#ffbf48" : "#55546e", 0.6) + shape("M-19-10H13V-7H-19Z", hi, 'opacity=".8"'));
+  const invaders = times(3, (j) => times(5, (i) => rect(-12.6 + i * 4.2, -56 + j * 3.4, 2.8, 2, ["#ff5188", "#ffbf48", "#52eae5"][j]))) + shape("M-4-42.4L-2.4-45L-.8-42.4Z", "#ffffff");
+  const paddles = line("M-3-56V-42", "#4b6a9c", 0.8, 'stroke-dasharray="1.6 1.6"') + rect(-13, -53, 1.8, 6, "#52eae5") + rect(5.2, -49, 1.8, 6, "#ff5188") + disc(0, -51, 1.4, "#ffffff");
+  const road = shape("M-15-46H9V-40H-15Z", "#2f8f55") + shape("M-5-46H-1L6-40H-12Z", "#55546e") + disc(-3, -50, 4, "#ffbf48") + rect(-5.4, -43.4, 4.8, 2.6, "#e5383b", 0.6);
+  const CABINETS = [["#c8325f", "#8a1f42", "#ff7ba6", invaders], ["#2f6fb0", "#1f4b7a", "#7fb8f0", paddles], ["#d98a1f", "#9c5f10", "#ffd07a", road]];
+  const places = { 1: [402], 2: [379, 425] }[lit.length] || [356, 402, 448];
+  const shown = places.map((x, i) => ({ x, on: lit[i], look: CABINETS[i] }));
+  const neon = place(298, 30, shape("M-26 10V-10Q-26-16-20-16H20Q26-16 26-10V10Z", "#1b1535", 'opacity=".55"') + text(0, 0, 13, "#ff6fa5", "ARCADE", 'textLength="44" lengthAdjust="spacingAndGlyphs"') + line("M-21 5H21", "#52eae5", 1.6));
+  return {
+    sky: ["#2b2350", "#3b2c6b"],
+    back: rect(0, 0, 520, 82, "#35285f") + bricks(0, 0, 520, 82, "#43357a") + rect(0, 60, 520, 22, "#231b45") + rect(0, 59, 520, 1.6, "#6a56b0"),
+    front: `<g class="near">${shown.map(({ x, on, look: [c, d, hi, art] }) => cab(x, c, d, hi, on, art)).join("")}</g>` + `<g class="far">${place(496, 82, shadow(0, 0, 17, 0.4) + rect(-14, -62, 28, 62, "#3f8f7b", 2) + rect(-14, -62, 9, 62, "#6fc0aa", 2) + rect(-11, -56, 22, 26, "#e6f2f6", 1) + times(4, (i) => times(3, (j) => rect(-9 + i * 5, -54 + j * 8, 3.6, 6, ["#e5383b", "#ffbf48", "#3f8fff"][(i + j) % 3], 0.8))) + rect(-9, -22, 18, 7, "#22303a", 1))}</g>` + `<g class="wide">${place(300, 82, shadow(0, 0, 17, 0.4) + rect(-1.8, -18, 3.6, 18, "#8f9aa3") + rect(-9, -2, 18, 2, "#8f9aa3", 1) + oval(0, -20, 14, 3.4, "#8a1f42") + oval(0, -21.6, 14, 3.6, "#d23b6a"))}</g>`,
+    ground: rect(0, 82, 520, 8, "#3a2c6e") + times(40, (i) => rect(i * 13 + (i % 2) * 3, 84 + (i % 3) * 1.6, 5, 1.4, ["#ff5188", "#52eae5", "#ffbf48"][i % 3], 0.7)) + rect(0, 82, 520, 0.9, "#6a56b0"),
+    // What gives light keeps its colours by night.
+    light: (night) => `<g class="wide">${neon}</g><g class="near">` + shown.filter((m) => m.on).map(({ x, look: [, , hi, art] }) => shape(`M${x - 16} 82H${x + 10}L${x + 16} 90H${x - 22}Z`, hi, 'opacity=".35"') +
+      (night ? place(x, 82, rect(-15, -58, 24, 18, "#0f0f22", 1.6) + art + rect(-16, -70, 26, 9, hi, 1) + line("M-12-65.5H5", "#ffffff", 2.2, 'stroke-dasharray="4 2"')) : "")).join("") + "</g>",
+  };
 }
+
+export const arcade = (state) => sceneSvg(drawArcade, state);

@@ -54,7 +54,7 @@ export class PinballCard extends CardBase {
     this._fill(`${dark ? "dark " : ""}${late.length ? "tone-alert" : ""}`, {
       look: `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"}`,
       // A machine whose power is not known is drawn lit.
-      art: cfg.illustration ? `${arcade({ night, uid: this._uid, lit: [0, 1].map((i) => machines[i]?.on !== false) })}<div class="scrim"></div>` : "",
+      art: cfg.illustration ? `${arcade({ night, uid: this._uid, lit: machines.slice(0, 3).map((m) => m.on !== false) })}<div class="scrim"></div>` : "",
       head: `<div class="head"><div class="badge">${PB_BADGE}</div><div class="titles"><div class="trow"><span class="name">${esc(cfg.title || "Pinball & Arcade")}</span><span class="pill"><span class="dot"></span>${esc(pill)}</span></div><div class="sub">${esc(sub)}</div></div></div>${zoom}`,
       body: this.mini && !this.open ? "" : `<div class="body">${machines.map((m) => this._machine(m, hass.language)).join("")}</div>`,
     });

@@ -16,7 +16,7 @@
 
 High score, power, energy and next service of each pinball or arcade cabinet.
 
-- **A header that follows the machines**: a cabinet is lit when its machine draws power
+- **A header that follows the machines**: one cabinet per machine, up to three, lit when it draws power
 - **Late services stand out**: in red from the day after, in the header too
 - **Details in one click**: a value opens its entity, to read its history or update a helper
 - **Mini card**: the header alone; a button unfolds the full card, a click elsewhere folds it back
