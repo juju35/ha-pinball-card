@@ -24,6 +24,7 @@ try {
     });
   });
 
+  await page.clock.setFixedTime(new Date("2027-01-04T10:00:00Z"));
   await page.goto("https://pinball.test/");
   await page.evaluate(() => {
     customElements.define(
@@ -38,7 +39,12 @@ try {
     );
   });
 
-  const configDemo={machines:[{name:"Orbit 84",score:"sensor.record",power:"sensor.w",energy:"sensor.kwh",service:"sensor.date"},{name:"Meteor Club",score:"sensor.best",power:"sensor.off",service:"sensor.next"}]};
+  const configDemo = {
+    machines: [
+      { name: "Orbit 84", score: "sensor.record", power: "sensor.w", energy: "sensor.kwh", service: "sensor.date" },
+      { name: "Meteor Club", score: "sensor.best", power: "sensor.off", service: "sensor.next" },
+    ],
+  };
   const shots=[["card","pinball-card",configDemo],["mini","pinball-mini-card",configDemo]];
   for (const [name, tag, config] of shots) {
     for (const dark of [false, true]) {
@@ -50,7 +56,7 @@ try {
           document.body.style.setProperty("--secondary-text-color", dark ? "#9aa6b5" : "#5a6577");
           const el = document.createElement(tag);
           el.setConfig(config);
-          el.hass = { language: "en", states: Object.fromEntries([["record","2483500"],["w","128","W"],["kwh","18.4","kWh"],["date","2026-12-15"],["best","95600"],["off","0","W"],["next","2027-01-19"]].map(([key,state,unit])=>["sensor."+key,{state,attributes:{unit_of_measurement:unit}}])), themes: { darkMode: dark } };
+          el.hass = { language: "en", states: Object.fromEntries([["record","2483500"],["w","128","W"],["kwh","18.4","kWh"],["date","2027-01-15"],["best","95600"],["off","0","W"],["next","2027-02-19"]].map(([key,state,unit])=>["sensor."+key,{state,attributes:{unit_of_measurement:unit}}])), themes: { darkMode: dark } };
           document.getElementById("root").replaceChildren(el);
           await new Promise((r) => setTimeout(r, 80));
           const freeze = (root) => {

@@ -1,5 +1,6 @@
 import "./card-picker.js";
 import "./pinball/i18n/strings.js";
+import "./pinball/base.js";
 import "./pinball/model.js";
 import "./pinball/styles.js";
 import "./pinball/scene.js";

@@ -3,4 +3,8 @@
 ## 1.0.0 - 2026-12-31
 
 ### Features
-- Add full and mini cards for arcade records, power, energy and maintenance
+- **Pinball & Arcade card (`custom:pinball-card`)**: high score, power, energy and next service of each machine.
+- **Pinball & Arcade Mini card (`custom:pinball-mini-card`)**: the illustrated header alone, and a button that unfolds the full card; a click anywhere else folds it back.
+- **A header that follows the machines**: a cabinet is lit when its machine draws power (`on_power`).
+- **Late services in red**, in the header too.
+- **Visual editor**, machines included, light and dark themes, 22 languages.

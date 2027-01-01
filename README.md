@@ -14,7 +14,13 @@
 
 <p align="center"><a href="https://buymeacoffee.com/julienstep9">Buy me a coffee</a> · <a href="https://github.com/juju35/ha-pinball-card">Star on GitHub</a></p>
 
-Track the high score, power draw, energy use and service date of each cabinet. Tap a value for Home Assistant history or to update a writable helper. No scores are stored in the browser.
+High score, power, energy and next service of each pinball or arcade cabinet.
+
+- **A header that follows the machines**: a cabinet is lit when its machine draws power
+- **Late services stand out**: in red from the day after, in the header too
+- **Details in one click**: a value opens its entity, to read its history or update a helper
+- **Mini card**: the header alone; a button unfolds the full card, a click elsewhere folds it back
+- No external dependency, and no score stored in the browser
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -25,13 +31,13 @@ After the first release, open **Settings → Marketplace → Custom repositories
 
 ### Manual installation
 
-After release, add this repository as a custom dashboard repository in HACS. For a local build run `npm ci && npm run build`, copy every file from dist to www/pinball and add /local/pinball/pinball-card.js as a JavaScript module.
+Copy `pinball-card.js` and the `pinball-card.i18n.*.js` files of the [latest release](https://github.com/juju35/ha-pinball-card/releases/latest) to `www/pinball/`, then add `/local/pinball/pinball-card.js` as a JavaScript module in **Settings → Dashboards → Resources**.
 
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
-Use the visual editor for the title, illustration, theme and machines object. Each machine needs a name. All four entity references are optional. Use a power sensor in W, an energy meter in kWh, a number helper for the record and a date helper for service. Set the number helper maximum high enough for the machine.
+Everything is set in the visual editor, machines included (their fields need Home Assistant 2025.7; before, the editor shows the list as YAML). Each machine needs a name; its entities are optional.
 
 ```yaml
 type: custom:pinball-card
@@ -43,7 +49,14 @@ machines:
     service: input_datetime.orbit_service
 ```
 
-Use `custom:pinball-mini-card` for a compact header with an expand button. Set `zoom: false` to hide it. Both cards accept `title`, `illustration` and `illustration_theme` (auto, day, night).
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `title` | both | `Pinball & Arcade` | Card title |
+| `machines` | both | | The machines: `name`, then `score` (number), `power` (W), `energy` (kWh) and `service` (date of the next one) |
+| `on_power` | both | `5` | Power, in the unit of the sensor, from which a machine is on |
+| `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
+| `zoom` | mini | `true` | The button that unfolds the full card |
 
 | Light | Dark |
 | --- | --- |
