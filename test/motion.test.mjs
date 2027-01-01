@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { mod } from "./source.mjs";
 
 const { PB_CSS: css, arcade } = mod;
+const code = readFileSync(new URL("../src/pinball/base.js", import.meta.url), "utf8");
 
 test("only transforms and opacities move, never against the reduced motion setting", () => {
   const frames = [...css.matchAll(/@keyframes [\w-]+\s*\{((?:[^{}]*\{[^{}]*\})*)/g)].map((m) => m[1]);
@@ -18,4 +20,14 @@ test("only the cabinets that are on play", () => {
     assert.match(arcade({ night, uid: "t", lit: [true, true] }), /class="inv".*class="ball"/s);
     assert.doesNotMatch(arcade({ night, uid: "t", lit: [false, false] }), /class="(inv|ball)"/);
   }
+});
+
+test("a header written again does not send its loops back to the start", () => {
+  const loop = { effect: { getTiming: () => ({ iterations: Number.POSITIVE_INFINITY }) }, startTime: 900 };
+  const once = { effect: { getTiming: () => ({ iterations: 1 }) }, startTime: 900 };
+  const keepLoops = new Function(`${code.slice(code.indexOf("const keepLoops"), code.indexOf("};", code.indexOf("const keepLoops")) + 2)}\nreturn keepLoops;`)();
+  keepLoops({ getAnimations: () => [loop, once] });
+  assert.deepEqual([loop.startTime, once.startTime], [0, 900]);
+  keepLoops({});
+  assert.match(code, /innerHTML ?= ?(html|after\[name\]);[\s\S]{0,160}keepLoops\(this\.shadowRoot\)/);
 });
