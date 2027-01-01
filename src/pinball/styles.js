@@ -21,10 +21,10 @@ ha-card { display: block; overflow: hidden; position: relative; container: pbcar
 .banner { position: relative; height: 90px; overflow: hidden; display: flex; align-items: center; padding: 0 12px; gap: 10px; }
 .banner .scene { position: absolute; inset: 0 0 auto auto; width: max(100%, 520px); height: 90px; display: block; pointer-events: none; }
 /* On a narrow card, what stands at the left of the scene would pass under the title; then the cabinets take the place of the vending machine. */
-@container pbcard (max-width: 480px) {
+@container pbcard (max-width: 600px) {
   .scene .wide { display: none; }
 }
-@container pbcard (max-width: 420px) {
+@container pbcard (max-width: 500px) {
   .scene .far { display: none; }
   .scene .near { transform: translateX(50px); }
 }
