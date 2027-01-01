@@ -52,7 +52,7 @@ export class PinballCard extends CardBase {
     const zoom = this.mini && cfg.zoom ? `<button class="zoom" type="button" title="${zoomLabel}" aria-label="${zoomLabel}" aria-expanded="${this.open}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${this.open ? PB_ICONS.collapse : PB_ICONS.expand}"/></svg></button>` : "";
 
     this._fill(`${dark ? "dark " : ""}${late.length ? "tone-alert" : ""}`, {
-      look: `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"}`,
+      look: `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"}${zoom ? " zoomable" : ""}`,
       // A machine whose power is not known is drawn lit.
       art: cfg.illustration ? `${arcade({ night, uid: this._uid, lit: machines.slice(0, 3).map((m) => m.on !== false) })}<div class="scrim"></div>` : "",
       head: `<div class="head"><div class="badge">${PB_BADGE}</div><div class="titles"><div class="trow"><span class="name">${esc(cfg.title || "Pinball & Arcade")}</span><span class="pill"><span class="dot"></span>${esc(pill)}</span></div><div class="sub">${esc(sub)}</div></div></div>${zoom}`,

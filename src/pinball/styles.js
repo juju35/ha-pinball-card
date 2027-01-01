@@ -20,14 +20,22 @@ ha-card { display: block; overflow: hidden; position: relative; container: pbcar
 
 .banner { position: relative; height: 90px; overflow: hidden; display: flex; align-items: center; padding: 0 12px; gap: 10px; }
 .banner .scene { position: absolute; inset: 0 0 auto auto; width: max(100%, 520px); height: 90px; display: block; pointer-events: none; }
-/* On a narrow card, what stands at the left of the scene would pass under the title; then the cabinets take the place of the vending machine. */
-@container pbcard (max-width: 600px) {
-  .scene .wide { display: none; }
-}
-@container pbcard (max-width: 500px) {
+/* The title takes 62 % of the card at most: on a narrow one, the cabinets take the place of the vending machine, then
+   the neon goes. With the button of the mini card in the corner, they stay clear of it, smaller when room is short. */
+@container pbcard (max-width: 560px) {
   .scene .far { display: none; }
   .scene .near { transform: translateX(50px); }
+  .scene .wide { transform: translateX(59px); }
+  .zoomable .scene .near { transform: none; }
+  .zoomable .scene .wide { display: none; }
 }
+@container pbcard (max-width: 499px) {
+  .scene .wide { display: none; }
+}
+@container pbcard (max-width: 480px) {
+  .zoomable .scene .near { transform: translate(177px, 22.96px) scale(.72); }
+}
+.zoomable .scene .far { display: none; }
 /* It stops above the ground bar, which keeps one plain colour. */
 .banner .scrim {
   position: absolute; inset: 0 0 8px; pointer-events: none;
