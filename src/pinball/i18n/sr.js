@@ -12,6 +12,7 @@ export default {
   zoom_out: "Назад на сажети приказ",
   ed_title: "Наслов",
   ed_illustration: "Прикажи илустрацију",
+  ed_animations: "Анимације",
   ed_illustration_theme: "Тема илустрације",
   ed_zoom: "Дугме за детаље",
   theme_auto: "Аутоматски (прати тему)",

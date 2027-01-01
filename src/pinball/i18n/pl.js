@@ -12,6 +12,7 @@ export default {
   zoom_out: "Wróć do widoku kompaktowego",
   ed_title: "Tytuł",
   ed_illustration: "Pokaż ilustrację",
+  ed_animations: "Animacje",
   ed_illustration_theme: "Motyw ilustracji",
   ed_zoom: "Przycisk szczegółów",
   theme_auto: "Automatyczny (zgodny z motywem)",

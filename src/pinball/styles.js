@@ -99,6 +99,41 @@ strong { font-variant-numeric: tabular-nums; }
 .lamp { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 25%, transparent); }
 .lamp.on { background: var(--ok); }
 
+/* The games run on the cabinets that are on. The shot is only there while it flies. */
+.shot { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .inv { animation: pb-invade 3s steps(1) infinite; }
+  .ship { animation: pb-ship 3s ease-in-out infinite; }
+  .shot { animation: pb-shot 3s linear infinite; }
+  .ball { animation: pb-ball 3s linear infinite; }
+  .pad1 { animation: pb-pad1 3s ease-in-out infinite; }
+  .pad2 { animation: pb-pad2 3s ease-in-out infinite; }
+}
+@keyframes pb-invade {
+  0%, 100% { transform: translate(-1.6px, 0); }
+  25% { transform: translate(1.8px, 0); }
+  50% { transform: translate(1.8px, 1.6px); }
+  75% { transform: translate(-1.6px, 1.6px); }
+}
+@keyframes pb-ship { 0%, 100% { transform: translateX(-5px); } 50% { transform: translateX(6px); } }
+@keyframes pb-shot {
+  0% { transform: translate(-5px, 0); opacity: 1; }
+  45% { transform: translate(-5px, -10px); opacity: 1; }
+  50% { transform: translate(-5px, -10px); opacity: 0; }
+  51% { transform: translate(6px, 0); opacity: 0; }
+  52% { opacity: 1; }
+  95% { transform: translate(6px, -10px); opacity: 1; }
+  100% { transform: translate(6px, -10px); opacity: 0; }
+}
+@keyframes pb-ball {
+  0%, 100% { transform: translate(-9.6px, 1px); }
+  25% { transform: translate(-2.5px, -5px); }
+  50% { transform: translate(3.6px, 3px); }
+  75% { transform: translate(-2px, 8px); }
+}
+@keyframes pb-pad1 { 0%, 100% { transform: translateY(1px); } 50% { transform: translateY(4px); } }
+@keyframes pb-pad2 { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(1px); } }
+
 @container pbcard (max-width: 340px) {
   .head { max-width: 100%; }
   .banner .scene, .banner .scrim { display: none; }

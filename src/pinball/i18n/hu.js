@@ -12,6 +12,7 @@ export default {
   zoom_out: "Vissza a kompakt nézethez",
   ed_title: "Cím",
   ed_illustration: "Illusztráció megjelenítése",
+  ed_animations: "Animációk",
   ed_illustration_theme: "Illusztráció témája",
   ed_zoom: "Részletek gomb",
   theme_auto: "Automatikus (követi a témát)",

@@ -12,6 +12,7 @@ export default {
   zoom_out: "Atpakaļ uz kompakto skatu",
   ed_title: "Nosaukums",
   ed_illustration: "Rādīt ilustrāciju",
+  ed_animations: "Animācijas",
   ed_illustration_theme: "Ilustrācijas tēma",
   ed_zoom: "Detalizācijas poga",
   theme_auto: "Automātiski (seko tēmai)",

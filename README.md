@@ -119,6 +119,7 @@ The mini card, `custom:pinball-mini-card`, takes the same options.
 | `machines` | both | | Set in the visual editor from Home Assistant 2025.7, in YAML before. The machines: `name`, then `score` (number), `power` (W), `energy` (kWh) and `service` (date of the next one) |
 | `on_power` | both | `5` | Power, in the unit of the sensor, from which a machine is on |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | The games run on the cabinets whose machine is on. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | The button that unfolds the full card |
 
@@ -135,6 +136,12 @@ The mini card, `custom:pinball-mini-card`, takes the same options.
 | Light | Dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-pinball-card/main/screenshots/mini.png" alt="Pinball & Arcade Mini" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-pinball-card/main/screenshots/mini-dark.png" alt="Pinball & Arcade Mini, dark theme" width="380"> |
+
+### Animations
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-pinball-card/main/screenshots/playing.gif" alt="the games run on the cabinets that are on, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-pinball-card/main/screenshots/playing-dark.gif" alt="the games run on the cabinets that are on, dark" width="380"> |
 
 ## How it works
 
