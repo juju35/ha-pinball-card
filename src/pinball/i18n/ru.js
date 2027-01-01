@@ -12,6 +12,7 @@ export default {
   zoom_out: "Вернуться к компактному виду",
   ed_title: "Заголовок",
   ed_illustration: "Показать иллюстрацию",
+  ed_animations: "Анимации",
   ed_illustration_theme: "Тема иллюстрации",
   ed_zoom: "Кнопка подробностей",
   theme_auto: "Автоматически (следует теме)",

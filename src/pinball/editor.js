@@ -2,6 +2,7 @@ import { words } from "./base.js";
 
 const EDITOR_DEFAULTS = {
   illustration: true,
+  animations: true,
   illustration_theme: "auto",
   on_power: 5,
   zoom: true,
@@ -61,6 +62,7 @@ export class PinballCardEditor extends HTMLElement {
       { name: "machines", selector: { object: machines } },
       { name: "on_power", selector: { number: { min: 0, max: 500, step: 1, mode: "box" } } },
       { name: "illustration", selector: { boolean: {} } },
+      { name: "animations", selector: { boolean: {} } },
       {
         name: "illustration_theme",
         selector: { select: { options: ["auto", "day", "night"].map((value) => ({ value, label: t[`theme_${value}`] })) } },

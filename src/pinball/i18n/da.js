@@ -12,6 +12,7 @@ export default {
   zoom_out: "Tilbage til kompakt visning",
   ed_title: "Titel",
   ed_illustration: "Vis illustration",
+  ed_animations: "Animationer",
   ed_illustration_theme: "Illustrationstema",
   ed_zoom: "Detaljeknap",
   theme_auto: "Automatisk (følger temaet)",

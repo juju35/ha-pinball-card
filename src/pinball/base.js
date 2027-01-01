@@ -10,6 +10,11 @@ export const esc = (v) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
+// A header written again goes on moving from where it was: every loop counts from the same instant, that of the page.
+const keepLoops = (root) => {
+  for (const run of root.getAnimations?.() ?? []) if (run.effect.getTiming().iterations === Infinity) run.startTime = 0;
+};
+
 let uidSeq = 0;
 
 // The element just clicked stays under the pointer when a card above it folds: what scrolls the card (the page, not a
@@ -132,6 +137,7 @@ export class CardBase extends HTMLElement {
     for (const name of ["art", "head", "body"]) {
       if (after[name] !== before[name]) card.querySelector(`[data-part="${name}"]`).innerHTML = after[name];
     }
+    if (after.art !== before.art) keepLoops(this.shadowRoot);
     if (at >= 0 && !focused.isConnected) {
       const all = [...card.querySelectorAll(FOCUSABLE)];
       const same = all.find((el) => key(el) === key(focused));

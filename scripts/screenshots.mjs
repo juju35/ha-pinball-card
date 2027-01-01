@@ -1,6 +1,7 @@
-// Generates light + dark screenshots for ha-pinball-card (run in CI by the Screenshots workflow).
+// Generates light + dark screenshots for ha-pinball-card and the GIF of its header (needs ffmpeg; run in CI by the Screenshots workflow).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
+import { recordGif } from "./gif.mjs";
 
 mkdirSync("screenshots", { recursive: true });
 const browser = await chromium.launch({
@@ -45,8 +46,9 @@ try {
       { name: "Meteor Club", score: "sensor.best", power: "sensor.off", service: "sensor.next" },
     ],
   };
-  const shots=[["card","pinball-card",configDemo],["mini","pinball-mini-card",configDemo]];
-  for (const [name, tag, config] of shots) {
+  const shots=[["card","pinball-card",configDemo],["mini","pinball-mini-card",configDemo],["playing","pinball-card",{ machines: configDemo.machines.map((m) => ({ ...m, power: "sensor.w" })) },3000]];
+  // With a period, in ms: a GIF of what moves in the header.
+  for (const [name, tag, config, period] of shots) {
     for (const dark of [false, true]) {
       await page.evaluate(
         async ({ tag, config, dark }) => {
@@ -71,6 +73,10 @@ try {
         { tag, config, dark },
       );
 
+      if (period) {
+        await recordGif(page, tag, `screenshots/${name}${dark ? "-dark" : ""}.gif`, period);
+        continue;
+      }
       const out = `screenshots/${name}${dark ? "-dark" : ""}.png`;
       const pixels = await page.locator(tag).screenshot({ animations: "disabled" });
       if (!existsSync(out) || !readFileSync(out).equals(pixels)) writeFileSync(out, pixels);
