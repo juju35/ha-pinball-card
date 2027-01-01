@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2027-01-01
+
+### Fixes
+- **Header icon**: a Material Design icon in the colour of the state, as on the other cards.
+
 ## 1.0.0 - 2026-12-31
 
 ### Features

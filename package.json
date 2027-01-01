@@ -1,6 +1,6 @@
 {
   "name": "ha-pinball-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lovelace card for pinball and arcade machines in Home Assistant",
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
 import { CardBase, esc } from "./base.js";
 import { formatValue, machineEntities, normalizeConfig, readMachine } from "./model.js";
-import { PB_BADGE, PB_ICONS, arcade } from "./scene.js";
+import { PB_ICONS, arcade } from "./scene.js";
 import { PB_CSS } from "./styles.js";
 
 export class PinballCard extends CardBase {
@@ -55,7 +55,7 @@ export class PinballCard extends CardBase {
       look: `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"}${zoom ? " zoomable" : ""}`,
       // A machine whose power is not known is drawn lit.
       art: cfg.illustration ? `${arcade({ night, uid: this._uid, lit: machines.slice(0, 3).map((m) => m.on !== false) })}<div class="scrim"></div>` : "",
-      head: `<div class="head"><div class="badge">${PB_BADGE}</div><div class="titles"><div class="trow"><span class="name">${esc(cfg.title || "Pinball & Arcade")}</span><span class="pill"><span class="dot"></span>${esc(pill)}</span></div><div class="sub">${esc(sub)}</div></div></div>${zoom}`,
+      head: `<div class="head"><div class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${PB_ICONS.arcade}"/></svg></div><div class="titles"><div class="trow"><span class="name">${esc(cfg.title || "Pinball & Arcade")}</span><span class="pill"><span class="dot"></span>${esc(pill)}</span></div><div class="sub">${esc(sub)}</div></div></div>${zoom}`,
       body: this.mini && !this.open ? "" : `<div class="body">${machines.map((m) => this._machine(m, hass.language)).join("")}</div>`,
     });
   }
