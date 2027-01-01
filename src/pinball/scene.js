@@ -2,11 +2,11 @@
 import { disc, line, oval, place, rect, sceneSvg, shadow, shape, text, times } from "./scene-kit.js";
 
 export const PB_ICONS = {
+  // mdi:space-invaders
+  arcade: "M7,6H5V4H7V6M17,6H19V4H17V6M23,12V18H21V14H19V18H17V16H7V18H5V14H3V18H1V12H3V10H5V8H7V6H9V8H15V6H17V8H19V10H21V12H23M15,10V12H17V10H15M7,12H9V10H7V12M11,18H7V20H11V18M17,18H13V20H17V18Z",
   expand: "M10,21V19H6.41L10.91,14.5L9.5,13.09L5,17.59V14H3V21H10M14.5,10.91L19,6.41V10H21V3H14V5H17.59L13.09,9.5L14.5,10.91Z",
   collapse: "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13V15H7.59L3.09,19.5L4.5,20.91L9,16.41V20H11V13H4Z",
 };
-
-export const PB_BADGE = `<svg aria-hidden="true" width="40" height="40" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#231d42"/><path fill="#48dfdc" d="M12 9h40l-6 28 7 11v7H11v-7l7-11Z"/><path fill="#261940" d="M18 14h28l-4 22H22Z"/><circle cx="32" cy="24" r="6" fill="#ff5389"/><path stroke="#261940" stroke-width="4" d="M21 47h10m6 0h5"/></svg>`;
 
 // An arcade room: a cabinet per machine, three at most. `lit`: whether the screen of each is on.
 function drawArcade({ lit }) {
